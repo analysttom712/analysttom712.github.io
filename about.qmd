@@ -31,7 +31,7 @@ There was no set process for pulling a year of payroll data together for 401(k) 
 Reconciliation taught me that many bad numbers start upstream, before anyone opens a report. So I'm learning to build the upstream part myself. First comes clean, tested data *(data management)*. Then come models that carry their checks with them *(analytics engineering)*, and then the pipelines that move the data *(data engineering)*. I'm doing it in public, on invented data, in my [Total Rewards analytics platform](projects/total-rewards-platform.qmd).
 
 - GitHub Foundations *(GH-900)*: in progress
-- PL-300 Power BI Data Analyst: in progress *([my Power BI work so far, AI-assisted](projects/benefits-ledger.qmd))*
+- PL-300 Power BI Data Analyst: planned *([my Power BI work so far, AI-assisted](projects/benefits-ledger.qmd))*
 - AWS Cloud Practitioner: planned
 - dbt Analytics Engineering: planned
 - DP-600 Fabric Analytics Engineer: optional, planned

@@ -1,5 +1,5 @@
 ---
-description: "A year-long build in public: synthetic HR, payroll and benefits data taken from raw extracts to tested dbt models to Power BI, run like a job with tickets, reviews and incident drills."
+description: "A year-long build in public, in progress: synthetic HR, payroll and benefits data, being built from raw extracts toward tested dbt models and Power BI, run like a job with tickets and reviews, with incident drills planned."
 title: "Total Rewards analytics platform"
 subtitle: "A year-long, job-style build from analyst to analytics engineer: synthetic HR, payroll and benefits data, from raw extracts to tested models to Power BI"
 ---
@@ -18,7 +18,7 @@ subtitle: "A year-long, job-style build from analyst to analytics engineer: synt
 [fictional employees generated and tested so far (target: ~2M rows)]{.k}
 :::
 ::: {.kpi}
-**3 tests**
+**5 tests**
 [[run in CI on every pull request](https://github.com/analysttom712/total-rewards-analytics/blob/main/tests/test_generator.py)]{.k}
 :::
 ::: {.kpi}
@@ -43,7 +43,9 @@ The company, people and pay are invented. Northwind Mutual is fictional, and eve
 
 The generator is planned to reach about 2 million rows: hires, terms, rehires, retirees, salary history, benefit elections, payroll, 401(k), PTO and general ledger entries, with planted errors and an answer key to check them against.
 
-**Built so far (Day 5):** a seeded generator that creates 25 fictional employees, each with a unique ID, a job from a [5-job catalog](https://github.com/analysttom712/total-rewards-analytics/blob/main/generator/job_catalog.py) and a salary inside that job's pay band, written to CSV with pandas. Three [pytest tests](https://github.com/analysttom712/total-rewards-analytics/blob/main/tests/test_generator.py) check that the output is reproducible, the employee IDs are unique and every salary sits inside its band. These are the same two checks I run on any census file before trusting it: no duplicate IDs, nobody paid outside their band.
+**Built so far (Day 8):** a seeded generator that creates 25 fictional employees, each with a unique ID, a job from a [5-job catalog](https://github.com/analysttom712/total-rewards-analytics/blob/main/generator/job_catalog.py), a salary inside that job's pay band and a hire date, written to CSV with pandas. Five [pytest tests](https://github.com/analysttom712/total-rewards-analytics/blob/main/tests/test_generator.py) check that the output is reproducible, the employee IDs are unique, every salary sits inside its band, the first hire date matches a value typed in by hand, and every hire date falls inside the file's window, from the earliest allowed hire to the "as of" date. Those are the checks I run on any census file before trusting it: no duplicate IDs, nobody paid outside their band, nobody hired after period end.
+
+The file is run [as of a fixed date](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/DECISIONS.md), the way an HR report is run as of period end, so it gives the same answer next month. Pinning it exposed a harder problem: the file matched on my Windows laptop but not in CI on Linux. I traced it to the first field that differed, the hire date; Claude and I then found that a date helper in the Faker library draws its random number differently on Windows. I replaced it with a call that behaves the same everywhere, and only then updated the expected value ([pull request](https://github.com/analysttom712/total-rewards-analytics/pull/46)). If a reconciliation ties on my machine but not on the reviewer's, it isn't done.
 
 **Guardrails:** [CI](https://github.com/analysttom712/total-rewards-analytics/blob/main/.github/workflows/checks.yml) runs a public-repo safety scan, ruff and pytest on every pull request, and a pre-commit hook runs the same scan before anything is committed. Claude built the CI and the scan (AI-assisted); learning to build CI myself is a later milestone.
 
@@ -58,7 +60,7 @@ I run it like a job on an agile team. Unlike my other projects, where AI wrote t
 | Backlog | GitHub Issues written as business asks, with acceptance criteria, a learning objective and an estimate |
 | Daily standup | Each session opens with yesterday, today's ticket and blockers |
 | Definition of done | Checks pass, safety scan, pull request reviewed and merged, learning log updated, post drafted |
-| Decision records | [ADR-001 to ADR-004](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/DECISIONS.md): job catalog as a constant, synthetic ID rules, rules enforced by tools instead of wording, one save at a time behind a lock |
+| Decision records | [ADR-001 to ADR-005](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/DECISIONS.md): job catalog as a constant, synthetic ID rules, rules enforced by tools instead of wording, one save at a time behind a lock, the generator runs as of a fixed date |
 | Sprints | Planned: two-week reviews: what shipped, skills update, next stretch goal |
 | Incidents | Starting in M1: planned drills: the pipeline is broken on purpose; I troubleshoot, write a blameless postmortem and add a test that would have caught it |
 
@@ -70,7 +72,7 @@ I run it like a job on an agile team. Unlike my other projects, where AI wrote t
 | M1 | Python data generator | In progress | GitHub Foundations (GH-900): in progress |
 | M2 | SQL for analytics engineering | Planned | |
 | M3 | dbt models, tests, snapshots | Planned | |
-| M4 | Power BI model and dashboards, row-level security | Planned | PL-300: in progress |
+| M4 | Power BI model and dashboards, row-level security | Planned | PL-300: planned |
 | M5 | CI with GitHub Actions | CI already runs (built by Claude); my own CI work planned | |
 | M6 | AWS: S3, Glue, Athena, Lambda | Planned | AWS Cloud Practitioner: planned |
 | M7 | Incremental loads, PySpark | Planned | DP-600 (optional): planned |
@@ -87,6 +89,9 @@ Screenshots are added as each milestone ships, starting with the dbt lineage gra
 | Nov 24, 2026 | **Day 3.** The script became a function; 25 employees go into a pandas DataFrame and out to CSV. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/11) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-11-24-day-003.md) |
 | Nov 25, 2026 | **Review 1.** Reviewed two Claude-built pull requests as the lead. Claude's review found a lost update in the repo's local study site: of 20 saves sent at once, only 1 or 2 survived. Fixed with a lock before merging and recorded as ADR-004. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/33) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-11-25-review-1.md) |
 | Nov 26, 2026 | **Day 5.** Tests for unique employee IDs and salaries inside their pay band; broke one on purpose to watch it fail. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/35) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-11-26-day-005.md) |
+| Nov 28, 2026 | **Day 6.** Hire dates pinned to a fixed "as of" date instead of today; a golden-value test holds the first hire date. Same seed, same file on my machine, but CI on Linux drew a different date (fixed Day 7). Recorded as ADR-005. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/46) · [Decision](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/DECISIONS.md) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-11-28-day-006.md) |
+| Dec 2, 2026 | **Day 7.** The pinned test passed on Windows and failed in CI on Linux. Traced it to a Faker date helper that differs by operating system, drew the date a way that matches everywhere, then updated the expected value. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/46) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-12-02-day-007.md) |
+| Dec 3, 2026 | **Day 8.** A test that every hire date falls inside the as-of window, reading the window from the generator instead of retyping the dates; planted a bug to watch it fail. [Pull request](https://github.com/analysttom712/total-rewards-analytics/pull/52) · [Post](https://github.com/analysttom712/total-rewards-analytics/blob/main/docs/blog/2026-12-03-day-008.md) |
 
 Posts are drafted by Claude from my session notes, and I edit them before they go out.
 

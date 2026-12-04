@@ -16,8 +16,9 @@
 | AI ops: Confidentiality panel (no employer tie-in) | ai-ops-wording | 2 | 3: "real report's layout copied" implied a real source; "stay away from real volumes" implied known real volumes; "employer's controls" pointed at an employer | Claim beyond the page's proof (also in #5, #11, #15, #18) | Merged (#19) |
 | AI ops Credits (which ideas from which talk) | ai-ops-credits | 2 | 1: credited 8 ideas, the page shows about 4 (method read as borrowed); trimmed, the rest parked in #14 | Claim beyond the page's proof (also in #5, #11, #15, #18, #19) | Merged (#20) |
 | Copy pass (unslop: "X, not Y" lines, maxims, closing coda, stray emphasis) | unslop-copy | 1 | 0 (checks only; no fresh-context recruiter or hiring-manager read run) | none | Merged (#21) |
+| Total Rewards Day 8 update (KPI, built so far, ADR-005, Days 6-8 log, PL-300 planned) | total-rewards-day8 | 2 | 3: Day 6 row said "same seed, same file" but CI on Linux disagreed until Day 7; window test described as one-ended; meta description read dbt, Power BI and drills as done | Claim beyond the page's proof (also in #5, #11, #15, #18, #19, #20) | In review |
 
-Totals: slices shipped 14 · average loops per slice 1.4 · repeat issues 2 (claim beyond proof recurs: now 6 slices)
+Totals: slices shipped 15 · average loops per slice 1.4 · repeat issues 2 (claim beyond proof recurs: now 7 slices)
 
 ## Standardize
 - #5: new files under the repo root get published unless excluded. Check `_site/` for unexpected pages before every PR.
@@ -30,3 +31,4 @@ Totals: slices shipped 14 · average loops per slice 1.4 · repeat issues 2 (cla
 - Resume request form: a page that links to another repo as proof ships only after that repo's PR is merged; check the link target's main branch, not the feature branch.
 - Claim beyond proof keeps returning: before any PR, list each claim the change adds and point to the line or artifact on the same page that proves it. Candidate for a site-checks step or a PR-template checklist.
 - Copy pass (#21): run the unslop check on any copy change before the PR; at most one "X, not Y" contrast per page, and no closing maxim or realization line.
+- Total Rewards Day 8: a build-log row states what held at the end of that day, from that day's post, not what held after later fixes. Re-read the page's front-matter description on every refresh; it shows in link previews.
