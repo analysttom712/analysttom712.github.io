@@ -2,7 +2,9 @@
 
 Slice 1 of the Case Studies work. Compares this repo's checks with
 `tallis` and `total-rewards-analytics` and lists only what is missing here.
-Nothing is built in this slice; Thomas approves each item first.
+Nothing is built in this slice.
+
+**Decision (Thomas, 2026-12-05): all five gaps approved for building**, in the order below.
 
 ## Already at parity (no change)
 | Check | Portfolio | Tallis | Total Rewards |
