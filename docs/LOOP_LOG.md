@@ -16,7 +16,8 @@
 | AI ops: Confidentiality panel (no employer tie-in) | ai-ops-wording | 2 | 3: "real report's layout copied" implied a real source; "stay away from real volumes" implied known real volumes; "employer's controls" pointed at an employer | Claim beyond the page's proof (also in #5, #11, #15, #18) | Merged (#19) |
 | AI ops Credits (which ideas from which talk) | ai-ops-credits | 2 | 1: credited 8 ideas, the page shows about 4 (method read as borrowed); trimmed, the rest parked in #14 | Claim beyond the page's proof (also in #5, #11, #15, #18, #19) | Merged (#20) |
 | Copy pass (unslop: "X, not Y" lines, maxims, closing coda, stray emphasis) | unslop-copy | 1 | 0 (checks only; no fresh-context recruiter or hiring-manager read run) | none | Merged (#21) |
-| Total Rewards Day 8 update (KPI, built so far, ADR-005, Days 6-8 log, PL-300 planned) | total-rewards-day8 | 2 | 3: Day 6 row said "same seed, same file" but CI on Linux disagreed until Day 7; window test described as one-ended; meta description read dbt, Power BI and drills as done | Claim beyond the page's proof (also in #5, #11, #15, #18, #19, #20) | In review |
+| Total Rewards Day 8 update (KPI, built so far, ADR-005, Days 6-8 log, PL-300 planned) | total-rewards-day8 | 2 | 3: Day 6 row said "same seed, same file" but CI on Linux disagreed until Day 7; window test described as one-ended; meta description read dbt, Power BI and drills as done | Claim beyond the page's proof (also in #5, #11, #15, #18, #19, #20) | Merged (#23) |
+| CI gap check for Case Studies (portfolio vs Tallis and Total Rewards; gap list only) | ci-gap-check | 1 | 0 (doc only; no page change) | none | In review |
 
 Totals: slices shipped 15 · average loops per slice 1.4 · repeat issues 2 (claim beyond proof recurs: now 7 slices)
 
