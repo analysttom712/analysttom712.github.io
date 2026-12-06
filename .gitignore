@@ -3,7 +3,8 @@
 *_files/
 
 **/*.quarto_ipynb
-/.claude/
+/.claude/*
+!/.claude/settings.json
 
 # Parked drafts stay local, never in the public repo
 projects/_*.qmd
