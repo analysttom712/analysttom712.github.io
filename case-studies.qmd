@@ -1,0 +1,15 @@
+---
+title: "Case studies"
+description: "Process improvements from my work, written as generalized processes with the time math shown: what was slow or error-prone, what I changed, and what it saved."
+---
+
+Real process improvements from my work, written as generalized processes. No employer names, data, systems or report layouts. Numbers are limited to time, counts and error rates, with the math shown so you can recompute it.
+
+::: {.cards}
+::: {.card-p}
+### [Turning a 2-hour monthly report into a 2-minute task](case-studies/pdf-automation.qmd)
+A several-hundred-page monthly vendor report split into one file per group by hand, with misnamed files and reruns. Rebuilt as a spreadsheet-driven flow: about 2 minutes per run in testing, a projected 23.6 hours a year.
+
+[Power Automate]{.tag} [Python (AI-assisted)]{.tag} [Excel]{.tag} [SOPs and controls]{.tag}
+:::
+:::

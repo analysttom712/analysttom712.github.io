@@ -27,6 +27,8 @@ website:
         text: Home
       - href: projects.qmd
         text: Projects
+      - href: case-studies.qmd
+        text: Case studies
       - href: about.qmd
         text: About
       - href: resume.qmd
