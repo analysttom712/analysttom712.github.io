@@ -39,6 +39,105 @@ The screenshots below come from a demo I rebuilt at home on invented data: a 180
 
 ![After: one file per group, named from the sheet, saved next to the report.](../images/pdf-split-c-after.png){fig-alt="Input sheet beside a folder listing nine new PDF files, ALD_2026-11 through JNP_2026-11, and the original fake report."}
 
+*Please ensure you have all correct Python file locations saved if you use this.*
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Show the Python: splitting the report by the sheet (AI-assisted)
+
+From the demo. I pasted it into the flow's Run PowerShell script step. It reads the sheet by its column headers, so groups can be added or removed as rows. It needs Python with the `pypdf` and `openpyxl` packages installed.
+
+```python
+"""Split the monthly report into one PDF per group, driven by the input sheet.
+
+Pasted into the flow's "Run PowerShell script" box (group 3) and fed to
+Python from there; can also be run directly:
+    python split_report.py --pdf <report.pdf> --sheet <input.xlsx> --out <folder>
+
+Reads the table by its header names (PDF start, PDF end, File name), so
+columns can move and groups can be added or removed as rows. Rows with no
+file name are skipped. Needs the sheet saved in Excel, so the formula
+results are stored in the file.
+
+Keep this file plain ASCII with no percent signs: Power Automate treats
+text between percent signs as a variable.
+AI-assisted (Claude), reviewed by Thomas. Demo, fake data only.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from openpyxl import load_workbook
+from pypdf import PdfReader, PdfWriter
+
+NEEDED = ("PDF start", "PDF end", "File name")
+
+
+def read_rows(sheet: Path) -> list[tuple[int, int, str]]:
+    ws = load_workbook(sheet, data_only=True, read_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    for h, row in enumerate(rows):
+        names = [str(v).strip() if v is not None else "" for v in row]
+        if all(n in names for n in NEEDED):
+            col = {n: names.index(n) for n in NEEDED}
+            break
+    else:
+        raise ValueError("no header row with: " + ", ".join(NEEDED))
+
+    out = []
+    for row in rows[h + 1:]:
+        name = row[col["File name"]]
+        if not name:
+            continue
+        start, end = row[col["PDF start"]], row[col["PDF end"]]
+        if start in (None, "") or end in (None, ""):
+            raise ValueError(f"{name}: no page numbers - save the sheet in Excel first")
+        out.append((int(start), int(end), str(name)))
+    if not out:
+        raise ValueError("no rows to split - type the starting pages and save the sheet")
+    return out
+
+
+def split(pdf: Path, rows: list[tuple[int, int, str]], out_dir: Path) -> list[Path]:
+    reader = PdfReader(str(pdf))
+    total = len(reader.pages)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for start, end, name in rows:
+        if not (1 <= start <= end <= total):
+            raise ValueError(f"{name}: page range {start}-{end} is outside 1-{total}")
+        writer = PdfWriter()
+        for i in range(start - 1, end):
+            writer.add_page(reader.pages[i])
+        target = out_dir / name
+        with target.open("wb") as fh:
+            writer.write(fh)
+        print(f"{name}: pages {start}-{end} ({end - start + 1} pages)")
+        written.append(target)
+    return written
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Split the report by the input sheet.")
+    ap.add_argument("--pdf", required=True, type=Path)
+    ap.add_argument("--sheet", required=True, type=Path)
+    ap.add_argument("--out", type=Path, help="defaults to the report's own folder")
+    a = ap.parse_args(argv)
+    try:
+        files = split(a.pdf, read_rows(a.sheet), a.out or a.pdf.parent)
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"Done: {len(files)} files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+:::
+
 ## Result
 
 | | Per run |
