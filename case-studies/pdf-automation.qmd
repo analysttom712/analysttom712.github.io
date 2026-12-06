@@ -39,7 +39,7 @@ The screenshots below come from a demo I rebuilt at home on invented data: a 180
 
 ![After: one file per group, named from the sheet, saved next to the report.](../images/pdf-split-c-after.png){fig-alt="Input sheet beside a folder listing nine new PDF files, ALD_2026-11 through JNP_2026-11, and the original fake report."}
 
-*Please ensure you have all correct Python file locations saved if you use this.*
+*To run it yourself, you need Python 3 on PATH with `pypdf` and `openpyxl` installed.*
 
 ::: {.callout-note collapse="true" appearance="simple"}
 ## Show the code: the flow's PowerShell step (Python AI-assisted)
