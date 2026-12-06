@@ -18,12 +18,51 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history, so the scan can diff against the previous main
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Backstop for the PR checks: a bad merge never deploys. Every gate below
+      # runs before the upload step, and any failure stops the deploy.
+      # The blocklist lives only in the SCAN_BLOCKLIST secret; fail closed without it.
+      - name: Write the scan blocklist from the repo secret
+        env:
+          SCAN_BLOCKLIST: ${{ secrets.SCAN_BLOCKLIST }}
+        run: |
+          if [ -z "$SCAN_BLOCKLIST" ]; then
+            echo "::error::SCAN_BLOCKLIST secret is missing. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          printf '%s\n' "$SCAN_BLOCKLIST" > .scan-blocklist.local.txt
+
+      # On push, scan what the push added (previous main -> this commit).
+      # On a manual run there is no "before", so scan the last commit on main.
+      - name: Public-repo scan (lines this push adds)
+        env:
+          BEFORE: ${{ github.event.before || 'HEAD~1' }}
+        run: python -I scripts/public_scan.py --base "$BEFORE"
+
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.11.9
+
       - name: Render
         run: quarto render
+
+      - name: No internal docs published
+        run: |
+          if [ -d _site/docs ]; then echo "::error::_site/docs/ exists: internal docs are being published."; exit 1; fi
+
+      - name: Published paths match the allowlist
+        run: python -I scripts/check_published.py _site scripts/published_paths.txt
+
+      - name: Broken internal links and anchors
+        run: python -I scripts/check_links.py _site
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
