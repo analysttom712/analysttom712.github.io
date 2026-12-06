@@ -29,6 +29,16 @@ I built the fix, including the SOP and a rebuild guide, in about **6 hours over 
 - **Added a spreadsheet input.** The user types each group's starting page from the report's own table of contents. Formulas correct for the page offset and work out where each section ends; groups are added or removed as rows. I traced the flow's variables and changed them so it reads the right columns and keeps only what it needs.
 - **Made it portable.** The flow's code is stored in an Excel workbook with a short Word guide for rebuilding it on any computer.
 
+## The demo
+
+The screenshots below come from a demo I rebuilt at home on invented data: a 180-page fake report with 9 made-up groups. It is not the real report, sheet or flow. I built the flow; the Python is AI-assisted.
+
+![Before: the input sheet with start pages blank, the fake report's cover and directory, and the three-step flow in Power Automate Desktop.](../images/pdf-split-a-before.png){fig-alt="Excel input sheet with an empty yellow start-page column, a fake report marked FAKE DATA, and a Power Automate flow with two file dialogs, a PowerShell step and a message."}
+
+![During: the start pages typed in from the directory, the formula columns filled in, and the flow running.](../images/pdf-split-b-running.png){fig-alt="Input sheet with start pages, PDF start and end pages and file names filled in, beside the flow running in Power Automate Desktop."}
+
+![After: one file per group, named from the sheet, saved next to the report.](../images/pdf-split-c-after.png){fig-alt="Input sheet beside a folder listing nine new PDF files, ALD_2026-11 through JNP_2026-11, and the original fake report."}
+
 ## Result
 
 | | Per run |
