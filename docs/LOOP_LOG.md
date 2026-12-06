@@ -20,9 +20,10 @@
 | CI gap check for Case Studies (portfolio vs Tallis and Total Rewards; gap list only) | ci-gap-check | 1 | 0 (doc only; no page change) | none | Merged (#25) |
 | CI gaps 1+2: claim-to-proof PR check, published-page allowlist | claim-proof-checks | 1 | 0 (CI and docs only; no page change) | none | Merged (#26) |
 | CI gap 3: Claude Code deny list in `.claude/settings.json` (merge, push to main, force push, `--no-verify`, destructive git, secrets reads) | claude-deny-list | 1 | 0 (settings and docs only; no page change) | none | Merged (#27) |
-| CI gaps 4+5: deploy gate in `publish.yml` (scan, internal-docs, allowlist and link checks before upload); checkout and setup-python to v7 | publish-gate | 1 | 0 (CI and docs only; no page change) | none | In review |
+| CI gaps 4+5: deploy gate in `publish.yml` (scan, internal-docs, allowlist and link checks before upload); checkout and setup-python to v7 | publish-gate | 1 | 0 (CI and docs only; no page change) | none | Merged (#28) |
+| Keep local Claude worktrees out of `_site/` (`!.claude/` in `_quarto.yml` resources) | quarto-exclude-claude | 1 | 0 (config only; found by the #28 allowlist check) | none | In review |
 
-Totals: slices shipped 18 · average loops per slice 1.3 · repeat issues 2 (claim beyond proof recurs: now 7 slices)
+Totals: slices shipped 19 · average loops per slice 1.3 · repeat issues 2 (claim beyond proof recurs: now 7 slices)
 
 ## Standardize
 - #5: new files under the repo root get published unless excluded. Check `_site/` for unexpected pages before every PR.
@@ -36,3 +37,4 @@ Totals: slices shipped 18 · average loops per slice 1.3 · repeat issues 2 (cla
 - Claim beyond proof keeps returning: before any PR, list each claim the change adds and point to the line or artifact on the same page that proves it. Candidate for a site-checks step or a PR-template checklist.
 - Copy pass (#21): run the unslop check on any copy change before the PR; at most one "X, not Y" contrast per page, and no closing maxim or realization line.
 - Total Rewards Day 8: a build-log row states what held at the end of that day, from that day's post, not what held after later fixes. Re-read the page's front-matter description on every refresh; it shows in link previews.
+- CI gaps 4+5 (#28): a check that guards what gets published runs in both `site-checks` and `publish.yml`; add any new one to both.

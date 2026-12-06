@@ -9,6 +9,9 @@ project:
     - cat/
     - dealer-pack/
     - benefits-recon/
+    # Local Claude Code worktrees are full copies of this repo; without this,
+    # the globs above also match their code/, cat/ ... folders and publish them.
+    - "!.claude/"
 
 website:
   title: "Thomas Baynum"
