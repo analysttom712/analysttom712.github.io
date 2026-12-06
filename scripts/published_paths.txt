@@ -1,0 +1,24 @@
+# Top-level entries of _site/ after `quarto render` (checked by check_published.py).
+# Folders end in "/". Adding or removing a page means editing this list in the same PR.
+
+# Pages
+index.html
+about.html
+contact.html
+projects.html
+projects/
+resume.html
+404.html
+
+# Static pages and alias redirects (keep: old links depend on them)
+benefits-recon/
+cat/
+dealer-pack/
+code/
+
+# Site assets and files Quarto generates
+images/
+site_libs/
+search.json
+sitemap.xml
+robots.txt

@@ -4,6 +4,8 @@ name: site-checks
 # once "site-checks" is a required check in the main ruleset.
 on:
   pull_request:
+    # "edited" re-runs the checks when the PR body changes (claim-to-proof table).
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 permissions:
@@ -40,6 +42,14 @@ jobs:
           fi
           printf '%s\n' "$SCAN_BLOCKLIST" > .scan-blocklist.local.txt
 
+      # The body is passed through an env var, never inlined into the script,
+      # so nothing typed in the PR body can run as shell.
+      - name: PR body has the claim-to-proof table and ticked standing checks
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python -I scripts/check_pr_body.py
+
       - name: Public-repo scan (lines this PR adds)
         env:
           BASE_REF: ${{ github.base_ref || 'main' }}
@@ -55,6 +65,9 @@ jobs:
       - name: No internal docs published
         run: |
           if [ -d _site/docs ]; then echo "::error::_site/docs/ exists: internal docs are being published."; exit 1; fi
+
+      - name: Published paths match the allowlist
+        run: python -I scripts/check_published.py _site scripts/published_paths.txt
 
       - name: Broken internal links and anchors
         run: python -I scripts/check_links.py _site
