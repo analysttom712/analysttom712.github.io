@@ -29,22 +29,120 @@ I built the fix, including the SOP and a rebuild guide, in about **6 hours over 
 - **Added a spreadsheet input.** The user types each group's starting page from the report's own table of contents. Formulas correct for the page offset and work out where each section ends; groups are added or removed as rows. I traced the flow's variables and changed them so it reads the right columns and keeps only what it needs.
 - **Made it portable.** The flow's code is stored in an Excel workbook with a short Word guide for rebuilding it on any computer.
 
+## The demo
+
+The screenshots below come from a demo I rebuilt at home on invented data: a 180-page fake report with 9 made-up groups. The real report, sheet and flow are not shown. I rebuilt the demo flow myself from the same design; the Python is AI-assisted.
+
+![Before: the input sheet with start pages blank, the fake report's cover and directory, and the four-step flow in Power Automate Desktop.](../images/pdf-split-a-before.png){fig-alt="Excel input sheet with an empty yellow start-page column, a fake report marked FAKE DATA, and a Power Automate flow with two file dialogs, a PowerShell step and a message."}
+
+![During: the start pages typed in from the directory, the formula columns filled in, and the flow running.](../images/pdf-split-b-running.png){fig-alt="Input sheet with start pages, PDF start and end pages and file names filled in, beside the flow running in Power Automate Desktop."}
+
+![After: one file per group, named from the sheet, saved next to the report.](../images/pdf-split-c-after.png){fig-alt="Input sheet beside a folder listing nine new PDF files, ALD_2026-11 through JNP_2026-11, and the original fake report."}
+
+*To run it yourself, you need Python 3 on PATH with `pypdf` and `openpyxl` installed.*
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Show the code: the flow's PowerShell step (Python AI-assisted)
+
+From the demo: exactly what I pasted into the flow's Run PowerShell script step. The Python sits inside a `$py` here-string and is piped to `python`. `%ReportFile%` and `%SheetFile%` are the flow's variables from the two file pickers; Power Automate fills them in before the script runs. It reads the sheet by its column headers, so groups can be added or removed as rows, and it needs Python with the `pypdf` and `openpyxl` packages installed.
+
+```powershell
+$py = @'
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from openpyxl import load_workbook
+from pypdf import PdfReader, PdfWriter
+
+NEEDED = ("PDF start", "PDF end", "File name")
+
+
+def read_rows(sheet: Path) -> list[tuple[int, int, str]]:
+    ws = load_workbook(sheet, data_only=True, read_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    for h, row in enumerate(rows):
+        names = [str(v).strip() if v is not None else "" for v in row]
+        if all(n in names for n in NEEDED):
+            col = {n: names.index(n) for n in NEEDED}
+            break
+    else:
+        raise ValueError("no header row with: " + ", ".join(NEEDED))
+
+    out = []
+    for row in rows[h + 1:]:
+        name = row[col["File name"]]
+        if not name:
+            continue
+        start, end = row[col["PDF start"]], row[col["PDF end"]]
+        if start in (None, "") or end in (None, ""):
+            raise ValueError(f"{name}: no page numbers - save the sheet in Excel first")
+        out.append((int(start), int(end), str(name)))
+    if not out:
+        raise ValueError("no rows to split - type the starting pages and save the sheet")
+    return out
+
+
+def split(pdf: Path, rows: list[tuple[int, int, str]], out_dir: Path) -> list[Path]:
+    reader = PdfReader(str(pdf))
+    total = len(reader.pages)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for start, end, name in rows:
+        if not (1 <= start <= end <= total):
+            raise ValueError(f"{name}: page range {start}-{end} is outside 1-{total}")
+        writer = PdfWriter()
+        for i in range(start - 1, end):
+            writer.add_page(reader.pages[i])
+        target = out_dir / name
+        with target.open("wb") as fh:
+            writer.write(fh)
+        print(f"{name}: pages {start}-{end} ({end - start + 1} pages)")
+        written.append(target)
+    return written
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Split the report by the input sheet.")
+    ap.add_argument("--pdf", required=True, type=Path)
+    ap.add_argument("--sheet", required=True, type=Path)
+    ap.add_argument("--out", type=Path, help="defaults to the report's own folder")
+    a = ap.parse_args(argv)
+    try:
+        files = split(a.pdf, read_rows(a.sheet), a.out or a.pdf.parent)
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"Done: {len(files)} files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+'@
+ $py | python - --pdf "%ReportFile%" --sheet "%SheetFile%"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+```
+:::
+
 ## Result
 
 | | Per run |
 |---|---|
 | Before | **120 min** |
-| After (in testing) | about **2 min**: typing **10–30 s**, saving **10–15 s**, then the flow runs about **90 s** unattended; review steps unchanged |
+| After (in testing) | about **2 min**: typing **10–30 s**, saving **10–15 s**, then the flow runs about **90 s** unattended; review steps unchanged (not counted in either time) |
 | Errors | Before: misnamed files and reruns. After: filenames generated from the spreadsheet |
 
-- **Hours (projected):** 120 − 2 = **118 min** saved ≈ **1.97 hrs** per run × **12** runs = **23.6 hrs a year**, about **3 workdays**. That time goes back into analysis work.
+- **Hours (projected):** 120 − 2 = **118 min** saved ≈ **1.97 hrs** per run × **12** runs = **23.6 hrs a year**, about **3 workdays**.
 - **Estimated capacity value:** **$679–$1,129 a year** (estimate). Math: 23.6 hrs × BLS 10th-percentile wage × 1.3 (assumed benefits load), using **$22.14/hr** for compensation, benefits and job analysis specialists[^1] and, for a manager-level comparison, **$36.81/hr** for compensation and benefits managers[^2]. These are public wage figures, not my employer's pay.
 - **Payback (projected):** about **6** build hours ÷ **1.97** hrs saved per run ≈ **3** monthly runs.
 - **Faster turnaround:** files can be ready **the day the report arrives**.
 
 ## Control
 
-- The SOP covers every step, including confirming the report period before running.
+- I wrote an SOP for every step, including confirming the report period before running (internal; not shown).
 - A reviewer checks the report period and totals before files go out.
 - Filenames come from the spreadsheet, so no one types them.
 - The flow's code is backed up with a rebuild guide.
