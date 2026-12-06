@@ -42,26 +42,12 @@ The screenshots below come from a demo I rebuilt at home on invented data: a 180
 *Please ensure you have all correct Python file locations saved if you use this.*
 
 ::: {.callout-note collapse="true" appearance="simple"}
-## Show the Python: splitting the report by the sheet (AI-assisted)
+## Show the code: the flow's PowerShell step (Python AI-assisted)
 
-From the demo. I pasted it into the flow's Run PowerShell script step. It reads the sheet by its column headers, so groups can be added or removed as rows. It needs Python with the `pypdf` and `openpyxl` packages installed.
+From the demo: exactly what I pasted into the flow's Run PowerShell script step. The Python sits inside a `$py` here-string and is piped to `python`. `%ReportFile%` and `%SheetFile%` are the flow's variables from the two file pickers; Power Automate fills them in before the script runs. It reads the sheet by its column headers, so groups can be added or removed as rows, and it needs Python with the `pypdf` and `openpyxl` packages installed.
 
-```python
-"""Split the monthly report into one PDF per group, driven by the input sheet.
-
-Pasted into the flow's "Run PowerShell script" box (group 3) and fed to
-Python from there; can also be run directly:
-    python split_report.py --pdf <report.pdf> --sheet <input.xlsx> --out <folder>
-
-Reads the table by its header names (PDF start, PDF end, File name), so
-columns can move and groups can be added or removed as rows. Rows with no
-file name are skipped. Needs the sheet saved in Excel, so the formula
-results are stored in the file.
-
-Keep this file plain ASCII with no percent signs: Power Automate treats
-text between percent signs as a variable.
-AI-assisted (Claude), reviewed by Thomas. Demo, fake data only.
-"""
+```powershell
+$py = @'
 from __future__ import annotations
 
 import argparse
@@ -135,6 +121,9 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+'@
+ $py | python - --pdf "%ReportFile%" --sheet "%SheetFile%"
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 ```
 :::
 
