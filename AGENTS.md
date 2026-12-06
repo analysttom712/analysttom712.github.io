@@ -41,18 +41,30 @@ invent numbers, skills or results. If a fact is missing, mark it
 [NEED] and ask.
 
 ## Hard rules
-- Public site: no employer name, member data, dollar figures or
-  internal process detail. Projects are "built from scratch on
-  invented data as a portfolio exercise," never "my work model
-  rebuilt."
+- Public site: no employer name, member data, employer dollar
+  figures (pay, balances, billing, budgets) or internal process
+  detail. Projects are "built from scratch on invented data as a
+  portfolio exercise," never "my work model rebuilt."
+- Case studies are the one exception: they may describe real
+  process improvements from Thomas's work, written as a generalized
+  process (the kind of report, the steps, the fix), never the
+  employer's name, data, systems, partners or report layouts.
+  Numbers are limited to time, counts and error rates, with the math
+  shown so a reader can recompute it. A dollar value is allowed only
+  when it is derived from public data (e.g. BLS wages), cited and
+  labeled an estimate. Screenshots come from a demo rebuilt on fake
+  data, never the real files.
 - Never mention the former side venture (see banned-terms.txt).
-- Python is not a claimed skill. SQL is fundamentals/intermediate
-  (DataCamp). AI-assisted work is labeled AI-assisted.
+- Python is not a standalone skill. It may appear as AI-assisted
+  Python that Thomas reviewed and can read and explain, labeled
+  AI-assisted. SQL is fundamentals/intermediate (DataCamp).
+  AI-assisted work is labeled AI-assisted.
 - No street address, phone or city on the site. Contact = email and
   LinkedIn.
 - Every claim links to its proof (demo, file, repo, screenshot). A
   claim with no proof gets cut or softened.
 - Every project ends with "What the business should do" in 2–3 lines.
+  Case studies end with "What I'd do next" instead.
 - The AI operations page credits Matt Pocock's AI engineering
   workshop (https://youtu.be/-QFHIoCo-Ko) and Lydia Hallie's
   "Rethinking Claude Code Best Practices"
