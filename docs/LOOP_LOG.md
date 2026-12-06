@@ -21,9 +21,10 @@
 | CI gaps 1+2: claim-to-proof PR check, published-page allowlist | claim-proof-checks | 1 | 0 (CI and docs only; no page change) | none | Merged (#26) |
 | CI gap 3: Claude Code deny list in `.claude/settings.json` (merge, push to main, force push, `--no-verify`, destructive git, secrets reads) | claude-deny-list | 1 | 0 (settings and docs only; no page change) | none | Merged (#27) |
 | CI gaps 4+5: deploy gate in `publish.yml` (scan, internal-docs, allowlist and link checks before upload); checkout and setup-python to v7 | publish-gate | 1 | 0 (CI and docs only; no page change) | none | Merged (#28) |
-| Keep local Claude worktrees out of `_site/` (`!.claude/` in `_quarto.yml` resources) | quarto-exclude-claude | 1 | 0 (config only; found by the #28 allowlist check) | none | In review |
+| Keep local Claude worktrees out of `_site/` (`!.claude/` in `_quarto.yml` resources) | quarto-exclude-claude | 1 | 0 (config only; found by the #28 allowlist check) | none | Merged (#29) |
+| Case Studies section + PDF automation case study (listing, nav, template, softened "in testing / projected" labels) | case-study-pdf-automation | 2 | 4: per-run time parts summed to 2 min not 2.5 (fixed, savings now 23.6 hrs); 1.3 benefits load unsourced (labelled assumed); "upper bound" wage wording; 9 employer-risk lines (tooling, licensing, coworkers, AI prompts, report structure, error and control story) rewritten generic on Thomas's call | Claim beyond the page's proof (also in #5, #11, #15, #18, #19, #20, #23) | In review |
 
-Totals: slices shipped 19 · average loops per slice 1.3 · repeat issues 2 (claim beyond proof recurs: now 7 slices)
+Totals: slices shipped 20 · average loops per slice 1.3 · repeat issues 2 (claim beyond proof recurs: now 8 slices)
 
 ## Standardize
 - #5: new files under the repo root get published unless excluded. Check `_site/` for unexpected pages before every PR.

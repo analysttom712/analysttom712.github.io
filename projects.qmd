@@ -3,7 +3,7 @@ description: "Portfolio projects on synthetic and public sample data: reconcilia
 title: "Projects"
 ---
 
-Every project is built from scratch as a portfolio exercise, on invented data or public sample data.
+Every project is built from scratch as a portfolio exercise, on invented data or public sample data. For real process improvements from my work, see [Case studies](case-studies.qmd).
 
 ## All projects
 

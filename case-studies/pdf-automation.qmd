@@ -1,0 +1,61 @@
+---
+title: "Turning a 2-hour monthly report into a 2-minute task"
+subtitle: "Case study · process improvement on a benefits team"
+description: "Case study: splitting a several-hundred-page monthly vendor report into one file per group went from 120 minutes by hand to about 2 minutes per run in testing, a projected 23.6 hours a year. Math shown."
+---
+
+::: {.headline-number}
+**120 → about 2 min** per run (in testing) · **~23.6 hrs a year** (projected) · **payback in ~3 runs** (projected)
+:::
+
+This is a real process improvement from my work, written as a generalized process. It names no employer, data, systems or report layouts. The times are from testing; the first live run is December 2026, and I'm tracking it to confirm them.
+
+## Situation
+
+On a benefits team, I handled a several-hundred-page monthly report from an outside vendor that had to be split into one file per recipient group.
+
+## Problem
+
+Splitting it by hand took about **2 hours every month**: find each group's pages, extract them, and type a filename with the month, year and the group's code. Page breaks had to be found by eye, and rushing caused misnamed files and full reruns.
+
+**Root causes:** page breaks found by eye; every filename typed by hand each month.
+
+## What I did
+
+I built the fix, including the SOP and a rebuild guide, in about **6 hours over three days**. *AI-assisted:* Copilot in Power Automate generated the first version of the flow and the Python script. I designed the process, diagnosed the flow and changed it until it worked, and I can read and explain the code.
+
+- **Started with a PowerShell script, moved to Power Automate.** The script had to be regenerated each month; the flow runs the same way every time, with no AI at run time, and is designed for any teammate to run (second-user test planned).
+- **Python for exact page extraction (AI-assisted).** The flow runs a Python script built into the flow. The user picks the report file at run time, so nothing points to personal folders.
+- **Added a spreadsheet input.** The user types each group's starting page from the report's own table of contents. Formulas correct for the page offset and work out where each section ends; groups are added or removed as rows. I traced the flow's variables and changed them so it reads the right columns and keeps only what it needs.
+- **Made it portable.** The flow's code is stored in an Excel workbook with a short Word guide for rebuilding it on any computer.
+
+## Result
+
+| | Per run |
+|---|---|
+| Before | **120 min** |
+| After (in testing) | about **2 min**: typing **10–30 s**, saving **10–15 s**, then the flow runs about **90 s** unattended; review steps unchanged |
+| Errors | Before: misnamed files and reruns. After: filenames generated from the spreadsheet |
+
+- **Hours (projected):** 120 − 2 = **118 min** saved ≈ **1.97 hrs** per run × **12** runs = **23.6 hrs a year**, about **3 workdays**. That time goes back into analysis work.
+- **Estimated capacity value:** **$679–$1,129 a year** (estimate). Math: 23.6 hrs × BLS 10th-percentile wage × 1.3 (assumed benefits load), using **$22.14/hr** for compensation, benefits and job analysis specialists[^1] and, for a manager-level comparison, **$36.81/hr** for compensation and benefits managers[^2]. These are public wage figures, not my employer's pay.
+- **Payback (projected):** about **6** build hours ÷ **1.97** hrs saved per run ≈ **3** monthly runs.
+- **Faster turnaround:** files can be ready **the day the report arrives**.
+
+## Control
+
+- The SOP covers every step, including confirming the report period before running.
+- A reviewer checks the report period and totals before files go out.
+- Filenames come from the spreadsheet, so no one types them.
+- The flow's code is backed up with a rebuild guide.
+- First live run is December 2026; I'm tracking hands-on time and errors to confirm these figures, and a second-user test is planned.
+
+## What I'd do next
+
+- Add a check in the flow that confirms the report period before it runs.
+- Build a second flow that saves each group's files to a shared site and emails them out after review.
+- Add an automatic check that every page is assigned to exactly one group.
+- Reuse the pattern for other monthly multi-file vendor reports.
+
+[^1]: U.S. Bureau of Labor Statistics, OEWS, 13-1141 Compensation, Benefits, and Job Analysis Specialists, 10th-percentile hourly wage (accessed Dec 5, 2026): <https://www.bls.gov/OES/CURRENT/oes131141.htm>
+[^2]: U.S. Bureau of Labor Statistics, OEWS, May 2023, 11-3111 Compensation and Benefits Managers, 10th-percentile hourly wage: <https://www.bls.gov/oes/2023/May/oes113111.htm>
